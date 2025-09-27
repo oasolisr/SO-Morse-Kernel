@@ -1,7 +1,7 @@
 .POSIX:
 .PHONY: all clean
 
-SOURCE = efi.c
+SOURCE = src/main.c
 TARGET = BOOTX64.EFI
 
 ifeq ($(OS), Windows_NT)
@@ -33,7 +33,7 @@ CFLAGS = \
 	-ffreestanding \
 	-nostdlib 
 
-DISK_IMG_FOLDER = ../UEFI-GPT-image-creator
+DISK_IMG_FOLDER = .
 DISK_IMG_PGM    = write_gpt
 
 all: $(DISK_IMG_FOLDER)/$(DISK_IMG_PGM) $(TARGET)
@@ -49,5 +49,5 @@ $(TARGET): $(SOURCE)
 
 clean:
 	rm -rf $(TARGET)
-	rm *.hdd write_gpt
+	rm *.hdd
 
